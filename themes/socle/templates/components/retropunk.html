@@ -1,0 +1,134 @@
+{#- Composants retropunk (Tera 2). icon/pubdate/excerpt viennent de components/socle.html. -#}
+
+{#- Carte post, style vignette : titre, résumé, read / words / year. -#}
+{% component rp_post_card(page: map) -%}
+<article class="rp-card">
+    <h3 class="rp-card__title"><a href="{{ page.permalink | safe }}">{{ page.title }}</a></h3>
+    <p class="rp-card__excerpt">{{<excerpt page={page} length={180} />}}</p>
+    <footer class="rp-card__stats">
+        <div><span>Read</span>{{ page.reading_time }} min</div>
+        <div><span>Words</span>{{ page.word_count }}</div>
+        <div><span>Year</span>{{ page.date | date(format="%Y") }}</div>
+    </footer>
+</article>
+{%- endcomponent rp_post_card %}
+
+{#- Tableau des éditions news : date, titre, niveau (pastille colorée). -#}
+{% component rp_news_table(pages: array, skip: integer = 0, limit: integer = 0) -%}
+<div class="rp-newstable" tabindex="0" role="region" aria-label="News editions, scrollable table">
+    <table>
+        <caption class="rp-vh">Editions de CyberNews</caption>
+        <thead><tr><th scope="col">Date</th><th scope="col">Edition</th><th scope="col">Level</th></tr></thead>
+        <tbody>
+            {%- for page in pages %}
+            {%- if loop.index0 >= skip and (limit == 0 or loop.index0 < skip + limit) %}
+            <tr>
+                <td class="date">{{ page.date | date(format="%Y-%m-%d") }}</td>
+                <td class="title"><a href="{{ page.permalink | safe }}">{{ page.title }}</a></td>
+                <td>
+                    {%- if page.extra.roundup %}
+                    <span class="rp-level rp-level--{{ page.extra.roundup.level }}">{{ page.extra.roundup.level }}</span>
+                    {%- else %}<span class="rp-data">—</span>{% endif %}
+                </td>
+            </tr>
+            {%- endif %}
+            {%- endfor %}
+        </tbody>
+    </table>
+</div>
+{%- endcomponent rp_news_table %}
+
+{#- Une de news : champ papier à bande Klein, vignette « Edition JJ/MM · AAA » colorée par niveau.
+    La date n'apparaît qu'une fois, dans la vignette. -#}
+{% component rp_news_featured(page: map) -%}
+{%- set vcol = "klein" %}
+{%- if page.extra.roundup %}
+  {%- if page.extra.roundup.level == "critical" %}{% set vcol = "red" %}
+  {%- elif page.extra.roundup.level == "high" %}{% set vcol = "orange" %}
+  {%- elif page.extra.roundup.level == "moderate" %}{% set vcol = "yellow" %}
+  {%- elif page.extra.roundup.level == "low" %}{% set vcol = "green" %}{% endif %}
+{%- endif %}
+<article class="rp-champ rp-champ--paper rp-champ--sm">
+    <div class="rp-champ__foot">
+        <span class="rp-label">Latest edition</span>
+        <span class="rp-vignette rp-vignette--sm rp-v--{{ vcol }}">
+            {%- if page.extra.roundup %}<span class="rp-vh">Niveau {{ page.extra.roundup.level }}</span>{% endif %}
+            <span class="rp-vignette__kicker">Edition</span>
+            <span class="rp-vignette__num">{{ page.date | date(format="%d/%m") }}</span>
+            <span class="rp-vignette__serial">{{ page.date | date(format="%Y") }}</span>
+        </span>
+    </div>
+    <h2 class="rp-h1"><a href="{{ page.permalink | safe }}">{{ page.title }}</a></h2>
+    <p class="rp-champ__body">{{<excerpt page={page} length={320} />}}</p>
+</article>
+{%- endcomponent rp_news_featured %}
+
+{#- Roundup complet : masthead, niveau + jauge, compteurs, badges catégories, légende.
+    r = page.extra.roundup, d = date de l'édition. -#}
+{% component rp_roundup(r: map) -%}
+{%- if r.level == "critical" %}{% set fun = "just zinging" %}{% set mclass = "on-bad" %}{% set m = 4 %}
+{%- elif r.level == "high" %}{% set fun = "nice one" %}{% set mclass = "on" %}{% set m = 3 %}
+{%- elif r.level == "moderate" %}{% set fun = "mmhh" %}{% set mclass = "on-warn" %}{% set m = 2 %}
+{%- else %}{% set fun = "banal" %}{% set mclass = "on-ok" %}{% set m = 1 %}{% endif %}
+<section class="rp-bulletin" aria-labelledby="roundup-level">
+    <header class="rp-bulletin__masthead">
+        <strong class="rp-sev rp-sev--{{ r.level }}" id="roundup-level">{{ fun }}</strong>
+        <span class="rp-meter" role="img" aria-label="Level {{ r.level }}, {{ m }} out of 4">
+            <i class="{% if m >= 1 %}{{ mclass }}{% endif %}"></i>
+            <i class="{% if m >= 2 %}{{ mclass }}{% endif %}"></i>
+            <i class="{% if m >= 3 %}{{ mclass }}{% endif %}"></i>
+            <i class="{% if m >= 4 %}{{ mclass }}{% endif %}"></i>
+        </span>
+    </header>
+    <div class="rp-bulletin__body">
+        <dl class="rp-counts">
+            <div><dt>Stories</dt><dd>{{ r.stories }}</dd></div>
+            <div><dt>CVEs</dt><dd>{{ r.cves }}</dd></div>
+            <div><dt>Critical</dt><dd>{{ r.critical }}</dd></div>
+            <div><dt>Exploited</dt><dd>{{ r.exploited }}</dd></div>
+        </dl>
+        {%- if r.categories %}
+        <ul class="rp-dex" aria-label="Stories by category">
+            {%- for c in r.categories %}
+            <li class="rp-dex__item rp-dex--{{ c.id }}" title="{{ c.description }}">
+                <span class="rp-dex__sprite rp-dex__sprite--{{ c.id }}" aria-hidden="true"></span>
+                <span class="rp-dex__plate"><span class="rp-dex__label">{{ c.label }}</span><b class="rp-dex__count">{{ c.count }}</b></span>
+            </li>
+            {%- endfor %}
+        </ul>
+        {%- endif %}
+    </div>
+    <details class="rp-legend">
+        <summary>What do these mean?</summary>
+        <dl>
+            {%- if r.categories %}
+            {%- for c in r.categories %}
+            <div><dt><span class="rp-badge rp-badge--text">{{ c.label }}</span></dt><dd>{{ c.description }}</dd></div>
+            {%- endfor %}
+            {%- endif %}
+            <div><dt><span class="rp-label">Roundup level</span></dt><dd>Just zinging: an exploited story with a critical CVE, or 3+ exploited stories. Nice one: a critical CVE or an exploited story. Mmhh: a high CVE or a data breach. Banal: none of that.</dd></div>
+            <div><dt><span class="rp-label">CVE severity</span></dt><dd>From CIRCL or the CVE record; when neither has one yet, the CVSS score quoted by the article.</dd></div>
+        </dl>
+    </details>
+</section>
+{%- endcomponent rp_roundup %}
+
+{#- Pagination en touches. -#}
+{% component rp_pager(paginator: map) -%}
+{%- if paginator.number_pagers > 1 %}
+<nav class="rp-pagination" aria-label="Pagination">
+    {%- if paginator.previous %}
+    <a class="rp-touche rp-touche--sm" href="{{ paginator.previous | safe }}" rel="prev"><span class="rp-touche__led" aria-hidden="true"></span>← Newer</a>
+    {%- else %}
+    <span class="rp-touche rp-touche--sm" aria-disabled="true">← Newer</span>
+    {%- endif %}
+    <span class="rp-pagination__status">Page {{ paginator.current_index }} / {{ paginator.number_pagers }}</span>
+    {%- if paginator.next %}
+    <a class="rp-touche rp-touche--sm" href="{{ paginator.next | safe }}" rel="next">Older →<span class="rp-touche__led" aria-hidden="true"></span></a>
+    {%- else %}
+    <span class="rp-touche rp-touche--sm" aria-disabled="true">Older →</span>
+    {%- endif %}
+</nav>
+{%- endif %}
+{%- endcomponent rp_pager %}
+

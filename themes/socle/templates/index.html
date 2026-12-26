@@ -4,52 +4,40 @@
 {%- set posts = get_section(path="posts/_index.md") %}
 {%- set news = get_section(path="news/_index.md") %}
 {%- set latest_news = news.pages | first %}
-<div class="stack">
-    <section class="hero" aria-labelledby="hero-title">
-        <h1 id="hero-title" class="display hero__title">{{ config.title }}</h1>
-        <div class="lead hero__intro">
-            {%- if section.content %}{{ section.content | safe }}{% else %}<p>{{ config.description }}</p>{% endif %}
-        </div>
-        <div class="actions">
-            <a class="sc-btn sc-btn--primary" href="{{ get_url(path='/posts/') }}">Read the posts{{<icon name="arrow-right" />}}</a>
-            {%- if news.pages %}
-            <a class="sc-btn" href="{{ latest_news.permalink | safe }}">Today's security news</a>
-            {%- endif %}
+<div class="rp-stack">
+    <section class="rp-champ" aria-labelledby="hero-title">
+        <h1 id="hero-title" class="rp-champ__titre">{{ config.title }}<span class="rp-yellow">.</span></h1>
+        <div class="rp-champ__body">{%- if section.content %}{{ section.content | safe }}{% else %}<p>{{ config.description }}</p>{% endif %}</div>
+        <div class="rp-champ__foot">
+            <div class="rp-row">
+                <a class="rp-touche" href="{{ get_url(path='/posts/') }}"><span class="rp-touche__led" aria-hidden="true"></span>Read the posts {{<icon name="arrow-right" />}}</a>
+                {%- if news.pages %}
+                <a class="rp-touche" href="{{ latest_news.permalink | safe }}"><span class="rp-touche__led" aria-hidden="true"></span>Today's news</a>
+                {%- endif %}
+            </div>
         </div>
     </section>
 
     {%- if posts.pages %}
     <section aria-labelledby="latest-posts">
-        <div class="section-head">
-            <div>
-                <span class="sc-label">Writing</span>
-                <h2 id="latest-posts" class="h2">Latest posts</h2>
-            </div>
-            <a class="more-link" href="{{ get_url(path='/posts/') }}">All posts{{<icon name="arrow-right" />}}</a>
+        <div class="rp-section__head">
+            <h2 id="latest-posts" class="rp-h2">Latest posts</h2>
+            <a class="rp-more" href="{{ get_url(path='/posts/') }}">All posts {{<icon name="arrow-right" />}}</a>
         </div>
-        <ul class="card-grid">
-            {%- for page in posts.pages[:3] %}
-            <li>{{<post_card page={page} n={loop.index} />}}</li>
-            {%- endfor %}
-        </ul>
+        <div class="rp-cards">
+            {%- for page in posts.pages[:3] %}{{<rp_post_card page={page} />}}{% endfor %}
+        </div>
     </section>
     {%- endif %}
 
     {%- if news.pages %}
     <section aria-labelledby="latest-news">
-        <div class="section-head">
-            <div>
-                <span class="sc-label">Daily roundup</span>
-                <h2 id="latest-news" class="h2">Security news</h2>
-            </div>
-            <a class="more-link" href="{{ get_url(path='/news/') }}">All editions{{<icon name="arrow-right" />}}</a>
+        <div class="rp-section__head">
+            <h2 id="latest-news" class="rp-h2">Security news</h2>
+            <a class="rp-more" href="{{ get_url(path='/news/') }}">All editions {{<icon name="arrow-right" />}}</a>
         </div>
-        {{<news_featured page={latest_news} />}}
-        <ul class="news-list">
-            {%- for page in news.pages[1:5] %}
-            {{<news_row page={page} />}}
-            {%- endfor %}
-        </ul>
+        {{<rp_news_featured page={latest_news} />}}
+        <div class="rp-mt">{{<rp_news_table pages={news.pages} skip={1} limit={4} />}}</div>
     </section>
     {%- endif %}
 </div>

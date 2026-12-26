@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'none'">
+    <title>retropunk — planche de spécimen · {{ config.title }}</title>
+    <link rel="icon" href="{{ get_url(path='favicon.svg') }}" type="image/svg+xml">
+    <link rel="stylesheet" href="{{ get_url(path='css/fonts.css', cachebust=true) }}">
+    <link rel="stylesheet" href="{{ get_url(path='css/retropunk.css', cachebust=true) }}">
+    <script defer src="{{ get_url(path='js/retropunk.js', cachebust=true) }}"></script>
+</head>
+<body>
+<div class="rp-wrap">
+
+    {# ---------- Masthead ---------- #}
+    <header class="rp-masthead">
+        <div class="rp-masthead__top">
+            <span class="rp-label">Duna's Kiat · système de composants · planche Nº 01</span>
+            <button class="rp-touche rp-theme-toggle" type="button" data-rp-theme-toggle aria-label="Switch theme"><span class="rp-touche__led" aria-hidden="true"></span>{{<icon name="moon" class="i-moon" />}}{{<icon name="sun" class="i-sun" />}}</button>
+        </div>
+        <h1 class="rp-display">retropunk<span class="rp-klein">.</span></h1>
+        <div class="rp-masthead__rule" aria-hidden="true"></div>
+    </header>
+
+    {# ---------- 01 Couleurs ---------- #}
+    <section class="rp-section" aria-labelledby="s1">
+        <div class="rp-section__head">
+            <span class="rp-label">01</span>
+            <h2 class="rp-h2" id="s1">couleurs</h2>
+        </div>
+        <div class="rp-swatches">
+            <div class="rp-swatch"><div class="rp-swatch__color rp-bg-paper"></div><div class="rp-swatch__meta"><strong>papier</strong><code>#F4EDDE</code></div></div>
+            <div class="rp-swatch"><div class="rp-swatch__color rp-bg-ink"></div><div class="rp-swatch__meta"><strong>encre</strong><code>#211A12</code></div></div>
+            <div class="rp-swatch"><div class="rp-swatch__color rp-bg-klein"></div><div class="rp-swatch__meta"><strong>klein</strong><code>#002FA7</code></div></div>
+            <div class="rp-swatch"><div class="rp-swatch__color rp-bg-klein-deep"></div><div class="rp-swatch__meta"><strong>klein deep</strong><code>#001C66</code></div></div>
+            <div class="rp-swatch"><div class="rp-swatch__color rp-bg-green"></div><div class="rp-swatch__meta"><strong>mante green</strong><code>#2EE59D</code></div></div>
+            <div class="rp-swatch"><div class="rp-swatch__color rp-bg-yellow"></div><div class="rp-swatch__meta"><strong>mante yellow</strong><code>#FFD60A</code></div></div>
+            <div class="rp-swatch"><div class="rp-swatch__color rp-bg-orange"></div><div class="rp-swatch__meta"><strong>mante orange</strong><code>#FF8A3D</code></div></div>
+            <div class="rp-swatch"><div class="rp-swatch__color rp-bg-pink"></div><div class="rp-swatch__meta"><strong>mante pink</strong><code>#FF5C8A</code></div></div>
+            <div class="rp-swatch"><div class="rp-swatch__color rp-bg-amber"></div><div class="rp-swatch__meta"><strong>ambre</strong><code>#FFB000</code></div></div>
+            <div class="rp-swatch"><div class="rp-swatch__color rp-bg-olive"></div><div class="rp-swatch__meta"><strong>olive</strong><code>#6E6A3C</code></div></div>
+            <div class="rp-swatch"><div class="rp-swatch__color rp-bg-ecran"></div><div class="rp-swatch__meta"><strong>écran</strong><code>#17120C</code></div></div>
+            <div class="rp-swatch"><div class="rp-swatch__color rp-bg-red"></div><div class="rp-swatch__meta"><strong>alerte</strong><code>#D92D20</code></div></div>
+        </div>
+    </section>
+
+    {# ---------- 02 Typographie ---------- #}
+    <section class="rp-section" aria-labelledby="s2">
+        <div class="rp-section__head">
+            <span class="rp-label">02</span>
+            <h2 class="rp-h2" id="s2">typographie — le titre est le graphique</h2>
+        </div>
+        <div class="rp-row rp-row--end rp-gap-lg">
+            <p class="rp-num-hero rp-klein">291</p>
+            <div>
+                <p class="rp-h1">le futur se consulte<span class="rp-klein">.</span></p>
+                <p class="rp-label rp-mt-sm">display montserrat 800 · lowercase · interlignage serré</p>
+            </div>
+        </div>
+        <div class="rp-cols rp-mt rp-mw-lg">
+            <p>Chaque édition rassemble les stories de la journée : vulnérabilités, breaches, malwares.
+            Le niveau du roundup synthétise la gravité de l'ensemble, les compteurs donnent les volumes.</p>
+            <p>Les sources sont citées sous chaque story et les CVE renvoient vers leurs fiches.
+            Les résumés restent courts, en français ou en anglais selon l'article d'origine.</p>
+        </div>
+        <p class="rp-data rp-mt">CVE-2025-59287 · CVSS 9.8 · 2025-10-26 · SÉRIE 8601-4458</p>
+    </section>
+
+    {# ---------- 03 Vignettes ---------- #}
+    <section class="rp-section" aria-labelledby="s3">
+        <div class="rp-section__head">
+            <span class="rp-label">03</span>
+            <h2 class="rp-h2" id="s3">vignettes — une couleur par édition</h2>
+        </div>
+        <div class="rp-row rp-gap-md">
+            <span class="rp-vignette rp-v--klein">
+                <span class="rp-vignette__kicker">Édition</span>
+                <span class="rp-vignette__num">291</span>
+                <span class="rp-vignette__serial">2025-10-26 · cybernews</span>
+            </span>
+            <span class="rp-vignette rp-v--orange">
+                <span class="rp-vignette__kicker">Édition</span>
+                <span class="rp-vignette__num">292</span>
+                <span class="rp-vignette__serial">2025-10-27 · cybernews</span>
+            </span>
+            <span class="rp-vignette rp-v--green">
+                <span class="rp-vignette__kicker">Édition</span>
+                <span class="rp-vignette__num">293</span>
+                <span class="rp-vignette__serial">2025-10-28 · cybernews</span>
+            </span>
+            <span class="rp-vignette rp-v--yellow">
+                <span class="rp-vignette__kicker">Édition</span>
+                <span class="rp-vignette__num">294</span>
+                <span class="rp-vignette__serial">2025-10-29 · cybernews</span>
+            </span>
+            <span class="rp-vignette rp-v--pink">
+                <span class="rp-vignette__kicker">Édition</span>
+                <span class="rp-vignette__num">295</span>
+                <span class="rp-vignette__serial">2025-10-30 · cybernews</span>
+            </span>
+        </div>
+        <div class="rp-row rp-mt">
+            <span class="rp-vignette rp-vignette--sm rp-v--paper">
+                <span class="rp-vignette__kicker">Catégorie</span>
+                <span class="rp-vignette__num">07</span>
+                <span class="rp-vignette__serial">malware</span>
+            </span>
+            <span class="rp-vignette rp-vignette--sm rp-v--orange">
+                <span class="rp-vignette__kicker">Catégorie</span>
+                <span class="rp-vignette__num">03</span>
+                <span class="rp-vignette__serial">exploited</span>
+            </span>
+            <span class="rp-vignette rp-vignette--sm rp-v--green">
+                <span class="rp-vignette__kicker">Niveau</span>
+                <span class="rp-vignette__num">2/4</span>
+                <span class="rp-vignette__serial">mmhh</span>
+            </span>
+            <span class="rp-vignette rp-vignette--sm rp-v--klein">
+                <span class="rp-vignette__kicker">Edition</span>
+                <span class="rp-vignette__num">25/12</span>
+                <span class="rp-vignette__serial">2026</span>
+            </span>
+        </div>
+    </section>
+
+    {# ---------- 04 Badges ---------- #}
+    <section class="rp-section" aria-labelledby="s4">
+        <div class="rp-section__head">
+            <span class="rp-label">04</span>
+            <h2 class="rp-h2" id="s4">badges — sprites pixel</h2>
+        </div>
+        <div class="rp-row">
+            <span class="rp-badge rp-badge--exploited"><span class="rp-badge__icon" aria-hidden="true"></span>Exploited</span>
+            <span class="rp-badge rp-badge--vulnerability"><span class="rp-badge__icon" aria-hidden="true"></span>Vulnerability</span>
+            <span class="rp-badge rp-badge--ransomware"><span class="rp-badge__icon" aria-hidden="true"></span>Ransomware</span>
+            <span class="rp-badge rp-badge--breach"><span class="rp-badge__icon" aria-hidden="true"></span>Breach</span>
+            <span class="rp-badge rp-badge--malware"><span class="rp-badge__icon" aria-hidden="true"></span>Malware</span>
+            <span class="rp-badge rp-badge--supply-chain"><span class="rp-badge__icon" aria-hidden="true"></span>Supply chain</span>
+            <span class="rp-badge rp-badge--apt"><span class="rp-badge__icon" aria-hidden="true"></span>APT</span>
+            <span class="rp-badge rp-badge--law"><span class="rp-badge__icon" aria-hidden="true"></span>Law</span>
+        </div>
+        <div class="rp-row rp-mt">
+            <span class="rp-badge rp-badge--malware"><span class="rp-badge__icon" aria-hidden="true"></span>Malware<b>7</b></span>
+            <span class="rp-badge rp-badge--apt"><span class="rp-badge__icon" aria-hidden="true"></span>APT<b>2</b></span>
+        </div>
+        <div class="rp-row rp-mt">
+            <span class="rp-mini rp-mini--post">Post</span>
+            <span class="rp-data">14/08/2024</span>
+            <span class="rp-data">8 min read</span>
+            <span class="rp-mini rp-mini--news">News</span>
+            <span class="rp-data">25/12/2026</span>
+            <span class="rp-level rp-level--high">high</span>
+        </div>
+    </section>
+
+    {# ---------- 05 Touches ---------- #}
+    <section class="rp-section" aria-labelledby="s5">
+        <div class="rp-section__head">
+            <span class="rp-label">05</span>
+            <h2 class="rp-h2" id="s5">touches — à voyant, comme les pupitres</h2>
+        </div>
+        <div class="rp-row">
+            <button class="rp-touche rp-touche--klein" type="button"><span class="rp-touche__led" aria-hidden="true"></span>Consulter <span class="rp-touche__k">↵</span></button>
+            <button class="rp-touche" type="button"><span class="rp-touche__led" aria-hidden="true"></span>Sommaire</button>
+            <button class="rp-touche" type="button"><span class="rp-touche__led" aria-hidden="true"></span>Archive</button>
+            <button class="rp-touche rp-touche--ghost" type="button">Retour</button>
+            <button class="rp-touche" type="button" disabled><span class="rp-touche__led" aria-hidden="true"></span>Verrouillé</button>
+        </div>
+    </section>
+
+    {# ---------- 06 Écran ---------- #}
+    <section class="rp-section" aria-labelledby="s6">
+        <div class="rp-section__head">
+            <span class="rp-label">06</span>
+            <h2 class="rp-h2" id="s6">écran — le terminal ambre</h2>
+        </div>
+        <div class="rp-ecran rp-mw-md">
+            <div class="rp-ecran__bar">
+                <span>Terminal · session 001</span>
+                <span>cybernews · 2025-10-26</span>
+            </div>
+            <p class="rp-dim">&gt; consultation de l'édition 291</p>
+            <p>&gt; 12 stories · 5 CVE · 2 critiques · 1 exploité</p>
+            <p>&gt; niveau : nice one</p>
+            <p class="rp-dim">&gt; fin de session. à demain<span class="rp-cursor" aria-hidden="true"></span></p>
+        </div>
+    </section>
+
+    {# ---------- 07 Bulletin ---------- #}
+    <section class="rp-section" aria-labelledby="s7">
+        <div class="rp-section__head">
+            <span class="rp-label">07</span>
+            <h2 class="rp-h2" id="s7">bulletin — l'édition news, avec une fin</h2>
+        </div>
+        <div class="rp-bulletin rp-mw-lg">
+            <header class="rp-bulletin__masthead">
+                <strong class="rp-sev rp-sev--high">nice one</strong>
+                <span class="rp-meter" role="img" aria-label="Niveau 3 sur 4">
+                    <i class="on"></i><i class="on"></i><i class="on"></i><i></i>
+                </span>
+            </header>
+            <div class="rp-bulletin__body">
+                <dl class="rp-counts">
+                    <div><dt>Stories</dt><dd>12</dd></div>
+                    <div><dt>CVEs</dt><dd>5</dd></div>
+                    <div><dt>Critical</dt><dd>2</dd></div>
+                    <div><dt>Exploited</dt><dd>1</dd></div>
+                </dl>
+                <ol class="rp-sommaire">
+                    <li><span class="n">01</span><a href="#">New CoPhish attack steals OAuth tokens via Copilot Studio agents</a><span class="lead-dots"></span><span class="src">bleepingcomputer</span></li>
+                    <li><span class="n">02</span><a href="#">Russian food safety agency hit by DDoS, shipments delayed</a><span class="lead-dots"></span><span class="src">securityaffairs</span></li>
+                    <li><span class="n">03</span><a href="#">CAPI backdoor targets Russia's auto and e-commerce sectors</a><span class="lead-dots"></span><span class="src">securityaffairs</span></li>
+                    <li><span class="n">04</span><a href="#">Myanmar shuts down a major cybercrime center</a><span class="lead-dots"></span><span class="src">apnews</span></li>
+                    <li><span class="n">05</span><a href="#">Email bombs exploit lax authentication in Zendesk</a><span class="lead-dots"></span><span class="src">krebsonsecurity</span></li>
+                </ol>
+                <ul class="rp-dex">
+                    <li class="rp-dex__item rp-dex--exploited"><span class="rp-dex__sprite rp-dex__sprite--exploited" aria-hidden="true"></span><span class="rp-dex__plate"><span class="rp-dex__label">Exploited</span><b class="rp-dex__count">1</b></span></li>
+                    <li class="rp-dex__item rp-dex--vulnerability"><span class="rp-dex__sprite rp-dex__sprite--vulnerability" aria-hidden="true"></span><span class="rp-dex__plate"><span class="rp-dex__label">Vulnerability</span><b class="rp-dex__count">5</b></span></li>
+                    <li class="rp-dex__item rp-dex--malware"><span class="rp-dex__sprite rp-dex__sprite--malware" aria-hidden="true"></span><span class="rp-dex__plate"><span class="rp-dex__label">Malware</span><b class="rp-dex__count">3</b></span></li>
+                    <li class="rp-dex__item rp-dex--law"><span class="rp-dex__sprite rp-dex__sprite--law" aria-hidden="true"></span><span class="rp-dex__plate"><span class="rp-dex__label">Law</span><b class="rp-dex__count">2</b></span></li>
+                </ul>
+            </div>
+            <details class="rp-legend">
+                <summary>What do these mean?</summary>
+                <dl>
+                    <div><dt><span class="rp-label">Roundup level</span></dt><dd>Just zinging: an exploited story with a critical CVE, or 3+ exploited stories. Nice one: a critical CVE or an exploited story. Mmhh: a high CVE or a data breach. Banal: none of that.</dd></div>
+                    <div><dt><span class="rp-label">CVE severity</span></dt><dd>From CIRCL or the CVE record; when neither has one yet, the CVSS score quoted by the article.</dd></div>
+                </dl>
+            </details>
+            <footer class="rp-bulletin__fin">Fin de l'édition · à demain.</footer>
+        </div>
+    </section>
+
+    {# ---------- 08 Fiche ---------- #}
+    <section class="rp-section" aria-labelledby="s8">
+        <div class="rp-section__head">
+            <span class="rp-label">08</span>
+            <h2 class="rp-h2" id="s8">fiche — la planche annotée</h2>
+        </div>
+        <article class="rp-fiche rp-mw-lg">
+            <header class="rp-fiche__head">
+                <span class="rp-label">Fiche · post Nº 04 · 2025-10-26</span>
+                <h3 class="rp-h1">fine, let's tune<span class="rp-klein">.</span></h3>
+            </header>
+            <div class="rp-cols">
+                <p>Comprendre comment adapter un modèle à une tâche précise : un advisory de sécurité dont on dérive
+                un CWE. Pas de regex, pas d'algorithme tout fait — on salit ses mains.</p>
+            </div>
+            <dl class="rp-specs">
+                <div><dt>Modèle</dt><span class="lead-dots"></span><dd>fine-tuné local</dd></div>
+                <div><dt>Dataset</dt><span class="lead-dots"></span><dd>1 432 advisories</dd></div>
+                <div><dt>Sortie</dt><span class="lead-dots"></span><dd>CWE-079 · CWE-089</dd></div>
+                <div><dt>Lecture</dt><span class="lead-dots"></span><dd>8 min</dd></div>
+            </dl>
+            <aside class="rp-insert">
+                <span class="rp-label">Détail · insert</span>
+                <p>Le dataset est dédupliqué par CVE avant l'entraînement ; les advisories qui se recoupent sont fusionnés.</p>
+            </aside>
+        </article>
+        <p class="rp-label rp-mt">Carte (posts) — titre, résumé, read / words / year, encoche vignette</p>
+        <div class="rp-cards rp-mw-lg">
+            <article class="rp-card">
+                <h3 class="rp-card__title"><a href="#">Fine, let's tune !</a></h3>
+                <p class="rp-card__excerpt">Adapter un modèle à une tâche précise : un advisory de sécurité dont on dérive un CWE.</p>
+                <footer class="rp-card__stats">
+                    <div><span>Read</span>8 min</div>
+                    <div><span>Words</span>1432</div>
+                    <div><span>Year</span>2025</div>
+                </footer>
+            </article>
+        </div>
+        <p class="rp-label rp-mt">Tableau (news) — date, édition, niveau</p>
+        <div class="rp-newstable rp-mw-lg">
+            <table>
+                <caption class="rp-vh">Éditions</caption>
+                <thead><tr><th scope="col">Date</th><th scope="col">Edition</th><th scope="col">Level</th></tr></thead>
+                <tbody>
+                    <tr><td class="date">2026-12-25</td><td class="title"><a href="#">CyberNews: 25/12/2026 Edition</a></td><td><span class="rp-level rp-level--high">high</span></td></tr>
+                    <tr><td class="date">2026-12-24</td><td class="title"><a href="#">CyberNews: 24/12/2026 Edition</a></td><td><span class="rp-level rp-level--moderate">moderate</span></td></tr>
+                    <tr><td class="date">2026-12-23</td><td class="title"><a href="#">CyberNews: 23/12/2026 Edition</a></td><td><span class="rp-level rp-level--low">low</span></td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    {# ---------- 09 Champ ---------- #}
+    <section class="rp-section" aria-labelledby="s9">
+        <div class="rp-section__head">
+            <span class="rp-label">09</span>
+            <h2 class="rp-h2" id="s9">champ — le drame, réservé aux héros</h2>
+        </div>
+        <div class="rp-champ">
+            <span class="rp-label">Présentation · Nº 01</span>
+            <p class="rp-champ__titre">le futur se consulte<span class="rp-yellow">.</span></p>
+            <p class="rp-champ__body">L'édition du jour se consulte en une page : niveau, compteurs, catégories et stories.
+            Les éditions précédentes restent dans l'archive.</p>
+            <div class="rp-champ__foot">
+                <span class="rp-vignette rp-vignette--sm rp-v--orange">
+                    <span class="rp-vignette__kicker">Édition</span>
+                    <span class="rp-vignette__num">291</span>
+                    <span class="rp-vignette__serial">aujourd'hui</span>
+                </span>
+                <button class="rp-touche" type="button"><span class="rp-touche__led" aria-hidden="true"></span>Consulter l'édition</button>
+            </div>
+        </div>
+    </section>
+
+    {# ---------- Colophon ---------- #}
+    <footer class="rp-colophon">
+        <div class="rp-colophon__cols">
+            <p>retropunk · système de composants · planche Nº 01<br>Duna's Kiat · dunateo.github.io</p>
+            <p>Palettes : Klein #002FA7 · mante #2EE59D #FFD60A #FF8A3D #FF5C8A · ambre #FFB000.<br>Polices : Montserrat, Inter, JetBrains Mono (self-hosted).</p>
+        </div>
+    </footer>
+
+</div>
+</body>
+</html>

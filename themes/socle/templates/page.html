@@ -2,46 +2,52 @@
 
 {% block main %}
 {%- set kind = page.components | first %}
-<article class="article">
+<article class="rp-article">
     {%- if kind == "posts" or kind == "news" %}
-    <a class="more-link back-link" href="{{ get_url(path='/' ~ kind ~ '/') }}">{{<icon name="arrow-left" />}}{% if kind == "news" %}All editions{% else %}All posts{% endif %}</a>
+    <a class="rp-more rp-back" href="{{ get_url(path='/' ~ kind ~ '/') }}">{{<icon name="arrow-left" />}}{% if kind == "news" %}All editions{% else %}All posts{% endif %}</a>
     {%- endif %}
-    <header class="article-head">
-        <div class="meta">
-            {%- if kind == "news" %}<span class="sc-badge sc-badge--solid">News</span>
-            {%- elif kind == "posts" %}<span class="sc-badge">Post</span>{% endif %}
-            {%- if page.date %}<span class="data">{{<pubdate d={page.date} />}}</span>{% endif %}
-            {%- if kind == "posts" %}<span class="data">{{ page.reading_time }} min read</span>{% endif %}
-            {%- if page.draft %}<span class="sc-badge sc-badge--warning">Draft</span>{% endif %}
+    <header class="rp-article__head">
+        <div class="rp-meta">
+            {%- if kind == "news" %}<span class="rp-mini rp-mini--news">News</span>
+            {%- elif kind == "posts" %}<span class="rp-mini rp-mini--post">Post</span>{% endif %}
+            {%- if page.date %}<span class="rp-data">{{<pubdate d={page.date} />}}</span>{% endif %}
+            {%- if kind == "posts" %}<span class="rp-data">{{ page.reading_time }} min read</span>{% endif %}
+            {%- if kind == "news" and page.extra.roundup %}<span class="rp-level rp-level--{{ page.extra.roundup.level }}">{{ page.extra.roundup.level }}</span>{% endif %}
+            {%- if page.draft %}<span class="rp-badge rp-badge--text">Draft</span>{% endif %}
         </div>
-        <h1 class="h1">{{ page.title }}</h1>
-        {%- if page.description and kind != "news" %}<p class="lead">{{ page.description }}</p>{% endif %}
-        <div class="sc-spectrum" aria-hidden="true"></div>
+        <h1 class="rp-h1">{{ page.title }}</h1>
+        {%- if page.description and kind != "news" %}<p class="rp-lead">{{ page.description }}</p>{% endif %}
     </header>
 
     {%- if kind == "news" and page.extra.roundup %}
-    {{<news_roundup r={page.extra.roundup} />}}
+    {{<rp_roundup r={page.extra.roundup} />}}
     {%- endif %}
 
     {%- if page.extra.tldr %}
-    <div class="sc-alert tldr">
-        <div class="sc-alert__band"></div>
-        <div class="sc-alert__body"><span class="sc-label">tl;dr</span><span>{{ page.extra.tldr }}</span></div>
+    <div class="rp-alert">
+        <span class="rp-label">tl;dr</span>
+        <p>{{ page.extra.tldr }}</p>
     </div>
     {%- endif %}
 
-    <div class="prose">
+    <div class="rp-prose">
         {{ page.content | safe }}
     </div>
 
+    {#- Zola calcule page.lower/higher sur la liste GLOBALE des pages (date décroissante) :
+        lower = plus récent, higher = plus ancien, sans limite de section.
+        On inverse donc labels/rel et on restreint au même type de section. -#}
     {%- if kind == "posts" or kind == "news" %}
-    {%- if page.higher or page.lower %}
-    <nav class="post-nav" aria-label="More {{ kind }}">
-        {%- if page.lower %}
-        <a href="{{ page.lower.permalink | safe }}" rel="prev"><span class="sc-label">← Older</span><strong>{{ page.lower.title }}</strong></a>
+    {%- set has_older = false %}{%- set has_newer = false %}
+    {%- if page.higher %}{%- if page.higher.components | first == kind %}{%- set has_older = true %}{%- endif %}{%- endif %}
+    {%- if page.lower %}{%- if page.lower.components | first == kind %}{%- set has_newer = true %}{%- endif %}{%- endif %}
+    {%- if has_older or has_newer %}
+    <nav class="rp-postnav" aria-label="More {{ kind }}">
+        {%- if has_older %}
+        <a href="{{ page.higher.permalink | safe }}" rel="prev"><span class="rp-label">← Older</span><strong>{{ page.higher.title }}</strong></a>
         {%- endif %}
-        {%- if page.higher %}
-        <a class="next" href="{{ page.higher.permalink | safe }}" rel="next"><span class="sc-label">Newer →</span><strong>{{ page.higher.title }}</strong></a>
+        {%- if has_newer %}
+        <a class="next" href="{{ page.lower.permalink | safe }}" rel="next"><span class="rp-label">Newer →</span><strong>{{ page.lower.title }}</strong></a>
         {%- endif %}
     </nav>
     {%- endif %}
