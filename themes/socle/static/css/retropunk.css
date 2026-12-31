@@ -822,7 +822,9 @@ body { font-size: 16px; }
   .rp-theme-toggle { min-height: 44px; }
   .rp-card__title a { display: flex; align-items: center; min-height: 44px; }
   .rp-newstable .title a { display: flex; align-items: center; min-height: 44px; }
-  .rp-prose .story__title a { display: inline-flex; align-items: center; min-height: 44px; }
+  /* inline-block + padding (pas inline-flex) : en flex, le span .story__last (dernier mot
+     du titre + flèche) devenait un item flex isolé, projeté à droite sur mobile. */
+  .rp-prose .story__title a { display: inline-block; padding: 10px 0; }
   .rp-pagination .rp-touche--sm { min-height: 44px; }
 }
 
